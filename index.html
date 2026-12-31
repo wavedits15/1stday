@@ -1,0 +1,578 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Loading... 🎀</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Quicksand', sans-serif;
+  background: linear-gradient(135deg,#ffe5f0,#eee5ff,#fff0e8);
+  color: #925c7d;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 35px 15px 50px;
+}
+
+.top {
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: #ae7095;
+  margin-bottom: 15px;
+}
+
+h1 {
+  font-family: 'Pacifico', cursive;
+  font-size: clamp(30px,7vw,48px);
+  color: #d66d9f;
+  font-weight: 400;
+}
+
+.subtitle {
+  font-size: 14px;
+  line-height: 1.8;
+  margin-top: 10px;
+}
+
+.countdown {
+  margin: 25px auto;
+  padding: 18px 28px;
+  background: #ffffffa8;
+  display: inline-block;
+  border-radius: 22px;
+  border: 1px dashed #e9a2c2;
+  box-shadow: 0 8px 25px #d9a8c533;
+}
+
+.countdown h2 {
+  color: #d66d9f;
+  font-size: 27px;
+}
+
+.countdown p {
+  font-size: 11px;
+  margin-top: 5px;
+  letter-spacing: 1px;
+}
+
+.interactive {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  flex-wrap: wrap;
+  margin: 35px auto;
+}
+
+.clock-area,.heart-area {
+  width: 145px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.clock-area:hover,.heart-area:hover {
+  transform: scale(1.08);
+}
+
+.clock {
+  font-size: 95px;
+  display: inline-block;
+  animation: ring 2s infinite;
+}
+
+@keyframes ring {
+  0%,85%,100% { transform: rotate(0); }
+  88% { transform: rotate(12deg); }
+  92% { transform: rotate(-12deg); }
+  96% { transform: rotate(8deg); }
+}
+
+.heart {
+  font-size: 90px;
+  display: inline-block;
+  animation: heartbeat 1.2s infinite;
+  filter: drop-shadow(0 5px 8px #d88ba855);
+}
+
+@keyframes heartbeat {
+  0%,100% {transform:scale(1);}
+  50% {transform:scale(1.13);}
+}
+
+.click-text {
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 8px;
+  color: #b36a91;
+}
+
+/* POPUP */
+
+.popup {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #573a505c;
+  backdrop-filter: blur(6px);
+  z-index: 10;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.popup.show {
+  display: flex;
+}
+
+.popup-card {
+  background: #fff5fa;
+  padding: 30px 22px;
+  width: min(350px,100%);
+  border-radius: 27px;
+  box-shadow: 0 15px 45px #76476644;
+  animation: appear .4s ease;
+}
+
+@keyframes appear {
+  from {transform:scale(.7);opacity:0;}
+  to {transform:scale(1);opacity:1;}
+}
+
+.popup-card h2 {
+  font-family: 'Pacifico',cursive;
+  font-weight: 400;
+  color: #d66d9f;
+  font-size: 27px;
+  margin-bottom: 15px;
+}
+
+.popup-card p {
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 10px;
+}
+
+.close {
+  border: none;
+  background: #f4c8dd;
+  color: #925c7d;
+  padding: 10px 25px;
+  border-radius: 20px;
+  margin-top: 15px;
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* PHOTO */
+
+.photo-box {
+  display: none;
+  margin: 30px auto;
+  max-width: 340px;
+}
+
+.photo-box.show {
+  display: block;
+  animation: photoReveal .9s ease;
+}
+
+@keyframes photoReveal {
+  from {
+    opacity: 0;
+    transform: rotate(-12deg) scale(.3) translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0) scale(1) translateY(0);
+  }
+}
+
+.polaroid {
+  background: white;
+  padding: 12px 12px 22px;
+  box-shadow: 0 12px 30px #9f729755;
+  transform: rotate(-2deg);
+  border-radius: 5px;
+}
+
+.polaroid img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 3px;
+}
+
+.polaroid p {
+  font-family: 'Pacifico',cursive;
+  color: #c36e97;
+  margin-top: 13px;
+  font-size: 17px;
+}
+
+.gallery {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.gallery img {
+  width: 85px;
+  height: 85px;
+  object-fit: cover;
+  border: 5px solid white;
+  box-shadow: 0 5px 15px #9f729755;
+  transform: rotate(3deg);
+}
+
+.gallery img:nth-child(2) {
+  transform: rotate(-4deg);
+}
+
+/* FLOATING STICKERS */
+
+.sticker {
+  position: fixed;
+  pointer-events: none;
+  animation: float 5s infinite ease-in-out;
+  z-index: 0;
+  opacity: .7;
+}
+
+@keyframes float {
+  0%,100% {transform:translateY(0) rotate(0);}
+  50% {transform:translateY(-25px) rotate(15deg);}
+}
+
+.footer {
+  margin-top: 45px;
+  font-size: 12px;
+  color: #aa7796;
+}
+
+button:focus-visible {
+  outline: 3px solid #d66d9f;
+  outline-offset: 5px;
+}
+
+@media(max-width:450px) {
+  .interactive {gap:25px;}
+  .clock-area,.heart-area {width:120px;}
+  .clock {font-size:80px;}
+  .heart {font-size:78px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+<div class="top">✧ JANUARY 01 • A LITTLE SURPRISE ✧</div>
+
+<h1>Happyyy New Yearrr!! 🎀</h1>
+
+<p class="subtitle">
+A new year, new memories and a little surprise for you! 💗<br>
+Guess what? Your birthday countdown officially begins!!
+</p>
+
+<div class="countdown">
+<h2 id="days">14 DAYS TO GO!</h2>
+<p>YOUR SPECIAL DAY IS GETTING CLOSERRR 🎂</p>
+</div>
+
+<div class="interactive">
+
+<!-- CLOCK -->
+
+<div class="clock-area" onclick="openClock()">
+<div class="clock">⏰</div>
+<div class="click-text">hehhee lol, click the clock! 👀</div>
+</div>
+
+<!-- HEART -->
+
+<div class="heart-area" onclick="openHeart()">
+<div class="heart">💗</div>
+<div class="click-text">cutiee... click the heart! 🤫</div>
+</div>
+
+</div>
+
+<!-- PHOTO REVEAL -->
+
+<div class="photo-box" id="photoBox">
+
+<div class="polaroid">
+<img src="photo1.jpeg" alt="Our friendship memory">
+<p>One of our random little memories hehe! 💗</p>
+</div>
+
+<div class="gallery">
+<img src="photo2.jpeg" alt="Memory 2">
+<img src="photo3.jpeg" alt="Memory 3">
+</div>
+
+<p style="margin-top:20px;font-size:13px;">
+More memories and surprises coming soon aayu... 🎀
+</p>
+
+</div>
+
+<div class="footer">
+Made with a little love and lots of hehehee ♡
+</div>
+
+</div>
+
+<!-- CLOCK MESSAGE POPUP -->
+
+<div class="popup" id="clockPopup">
+<div class="popup-card">
+
+<h2>HEHEHE!! 😂💗</h2>
+
+<h2 id="popupDays">14 DAYS LEFT!!</h2>
+
+<p>
+Your birthday is still that farrr awayyy lol! 😂
+</p>
+
+<p>
+Wait for the day to get your surprise hehehee!
+</p>
+
+<p>
+Patienceee birthday person!! 🎂
+</p>
+
+<button class="close" onclick="closePopup('clockPopup')">
+Okayyy lol 💗
+</button>
+
+</div>
+</div>
+
+<!-- HEART MESSAGE POPUP -->
+
+<div class="popup" id="heartPopup">
+<div class="popup-card">
+
+<h2>A little surprise!! 💗</h2>
+
+<p>
+Well well well... someone clicked the heart! 😂
+</p>
+
+<p>
+Here's a little memory for you. Don't forget to smile hehe!
+</p>
+
+<button class="close" onclick="showPhotos()">
+Open your surprise 📸
+</button>
+
+<br>
+
+<button class="close" onclick="closePopup('heartPopup')">
+Close ♡
+</button>
+
+</div>
+</div>
+
+<script>
+
+// LIVE BIRTHDAY COUNTDOWN
+// Birthday: January 15
+
+function updateCountdown() {
+
+  const now = new Date();
+
+  let birthday = new Date(
+    now.getFullYear(), 0, 15, 0, 0, 0
+  );
+
+  if(now >= birthday) {
+    birthday = new Date(
+      now.getFullYear() + 1, 0, 15, 0, 0, 0
+    );
+  }
+
+  const difference = birthday - now;
+
+  const days = Math.ceil(
+    difference / (1000 * 60 * 60 * 24)
+  );
+
+  document.getElementById("days").innerText =
+    days + " DAYS TO GO!";
+
+  document.getElementById("popupDays").innerText =
+    days + " DAYS LEFT!!";
+}
+
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+
+// CLOCK SOUND
+// Creates a ringtone using browser audio.
+
+let audioContext;
+
+function ringSound() {
+
+  const AudioContext =
+    window.AudioContext || window.webkitAudioContext;
+
+  if(!AudioContext) return;
+
+  if(!audioContext) {
+    audioContext = new AudioContext();
+  }
+
+  if(audioContext.state === "suspended") {
+    audioContext.resume();
+  }
+
+  function ring(time) {
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.type = "sine";
+    oscillator.frequency.setValueAtTime(900,time);
+    oscillator.frequency.exponentialRampToValueAtTime(
+      650,time + 0.18
+    );
+
+    gain.gain.setValueAtTime(0.0001,time);
+    gain.gain.exponentialRampToValueAtTime(
+      0.2,time + 0.03
+    );
+    gain.gain.exponentialRampToValueAtTime(
+      0.0001,time + 0.25
+    );
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start(time);
+    oscillator.stop(time + 0.27);
+  }
+
+  ring(audioContext.currentTime);
+  ring(audioContext.currentTime + 0.38);
+}
+
+
+// CLOCK CLICK
+
+function openClock() {
+  ringSound();
+  document.getElementById("clockPopup")
+    .classList.add("show");
+}
+
+
+// HEART CLICK
+
+function openHeart() {
+  document.getElementById("heartPopup")
+    .classList.add("show");
+}
+
+
+// SHOW PHOTOS
+
+function showPhotos() {
+
+  closePopup("heartPopup");
+
+  const photos = document.getElementById("photoBox");
+
+  photos.classList.remove("show");
+
+  void photos.offsetWidth;
+
+  photos.classList.add("show");
+
+  setTimeout(() => {
+    photos.scrollIntoView({
+      behavior:"smooth",
+      block:"center"
+    });
+  },100);
+}
+
+
+// CLOSE POPUP
+
+function closePopup(id) {
+  document.getElementById(id).classList.remove("show");
+}
+
+
+// CLOSE WHEN CLICKING OUTSIDE
+
+document.querySelectorAll(".popup").forEach(popup => {
+
+  popup.addEventListener("click",function(event) {
+
+    if(event.target === popup) {
+      popup.classList.remove("show");
+    }
+
+  });
+
+});
+
+
+// FLOATING DECORATIONS
+
+const stickers = ["💗","🎀","✨","💕","⭐","🦋"];
+
+stickers.forEach((item,index) => {
+
+  const element = document.createElement("div");
+
+  element.className = "sticker";
+  element.innerText = item;
+
+  element.style.left =
+    (5 + index * 16) + "%";
+
+  element.style.top =
+    (12 + (index % 3) * 25) + "%";
+
+  element.style.animationDelay =
+    (index * 0.5) + "s";
+
+  document.body.appendChild(element);
+
+});
+
+</script>
+
+</body>
+</html>
